@@ -14,9 +14,9 @@ their settings from command-line flags only.
 For each setting, the first source that provides it wins:
 
 1. an explicit command-line flag,
-2. an environment variable, including variables loaded from `.env` files,
-3. `config.toml`,
-4. the built-in default.
+1. an environment variable, including variables loaded from `.env` files,
+1. `config.toml`,
+1. the built-in default.
 
 ### `config.toml`
 
@@ -43,7 +43,7 @@ set:
 
 1. the file given with `--env_file`, or else a `.env` found from the working
    folder,
-2. the `.env` file next to `config.toml`.
+1. the `.env` file next to `config.toml`.
 
 Keep API keys in the environment or a private `.env` file. `config.toml` stores
 only the names of key variables.
@@ -62,16 +62,16 @@ api_key_env = "VEXY_SUBS_LLM_API_KEY"
 timeout = 60
 ```
 
-| Setting | Environment variable | Default |
-| --- | --- | --- |
-| `[beautify] backend` | `VEXY_SUBS_BEAUTIFY_BACKEND` | `auto` |
-| `[beautify] font` | `VEXY_SUBS_FONT` | installed Arial |
-| `[llm] model` | `VEXY_SUBS_LLM_MODEL` | none |
-| `[llm] base_url` | `VEXY_SUBS_LLM_BASE_URL` | `http://localhost:1234/v1` |
-| `[llm] api_key_env` | — | `OPENAI_API_KEY` |
-| API key value | `VEXY_SUBS_LLM_API_KEY` | the variable named by `api_key_env` |
-| `[llm] timeout` | `VEXY_SUBS_LLM_TIMEOUT` | `60` seconds |
-| `[llm] profile` | `VEXY_SUBS_LLM` | none |
+| Setting              | Environment variable         | Default                             |
+| -------------------- | ---------------------------- | ----------------------------------- |
+| `[beautify] backend` | `VEXY_SUBS_BEAUTIFY_BACKEND` | `auto`                              |
+| `[beautify] font`    | `VEXY_SUBS_FONT`             | installed Arial                     |
+| `[llm] model`        | `VEXY_SUBS_LLM_MODEL`        | none                                |
+| `[llm] base_url`     | `VEXY_SUBS_LLM_BASE_URL`     | `http://localhost:1234/v1`          |
+| `[llm] api_key_env`  | —                            | `OPENAI_API_KEY`                    |
+| API key value        | `VEXY_SUBS_LLM_API_KEY`      | the variable named by `api_key_env` |
+| `[llm] timeout`      | `VEXY_SUBS_LLM_TIMEOUT`      | `60` seconds                        |
+| `[llm] profile`      | `VEXY_SUBS_LLM`              | none                                |
 
 With `backend = "auto"`, the LLM route is used only when a model is configured.
 The LLM route needs a model and an `http://` or `https://` base URL. The timeout
@@ -79,11 +79,11 @@ must be a positive number.
 
 The flags for these settings differ by command:
 
-| Command | Route flag | Language flag |
-| --- | --- | --- |
-| `beautify` | `--backend` | `--language` |
+| Command               | Route flag           | Language flag         |
+| --------------------- | -------------------- | --------------------- |
+| `beautify`            | `--backend`          | `--language`          |
 | `transcribe`, `batch` | `--beautify_backend` | `--beautify_language` |
-| `render` | `--backend` | `--language` |
+| `render`              | `--backend`          | `--language`          |
 
 All of them accept `--config_file`, `--env_file` and `--llm`.
 
@@ -108,11 +108,11 @@ profile names a model and a provider.
 
 Wherever a command takes an LLM, you can give:
 
-| Spec | Example |
-| --- | --- |
-| a profile name | `cerebras-code` |
+| Spec                                         | Example                                             |
+| -------------------------------------------- | --------------------------------------------------- |
+| a profile name                               | `cerebras-code`                                     |
 | an explicit spec, `model::ENV_KEY::base_url` | `gpt-4o::OPENAI_API_KEY::https://api.openai.com/v1` |
-| a comma-separated fallback list | `fast,careful` |
+| a comma-separated fallback list              | `fast,careful`                                      |
 
 `translate` takes the spec as a positional argument. `transcribe`, `render`,
 `batch` and `beautify` take it as `--llm`. It can also come from `VEXY_SUBS_LLM`
@@ -134,13 +134,13 @@ replaces a discovered one with the same name.
 
 ### The `llm` commands
 
-| Command | Effect |
-| --- | --- |
-| `vexy-subs llm path` | print the location of `config.toml` |
-| `vexy-subs llm profiles` | list profiles and providers, configured and discovered, and whether each key is set |
-| `vexy-subs llm discover` | list discovered providers |
-| `vexy-subs llm discover --save` | append discovered providers to `config.toml`, keeping existing text and comments |
-| `vexy-subs llm check SPEC` | resolve a spec without calling the model |
+| Command                         | Effect                                                                              |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `vexy-subs llm path`            | print the location of `config.toml`                                                 |
+| `vexy-subs llm profiles`        | list profiles and providers, configured and discovered, and whether each key is set |
+| `vexy-subs llm discover`        | list discovered providers                                                           |
+| `vexy-subs llm discover --save` | append discovered providers to `config.toml`, keeping existing text and comments    |
+| `vexy-subs llm check SPEC`      | resolve a spec without calling the model                                            |
 
 None of these commands prints a key value. `discover --save` adds only providers
 that are not already in the file, and refuses to write a file that would not

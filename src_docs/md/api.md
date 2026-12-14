@@ -20,15 +20,15 @@ This loads `talk.srt`, translates it with the `cerebras-code` profile from
 
 ## Exports
 
-| Name | Kind |
-| --- | --- |
-| `Subtitle` | data class for one cue |
-| `SubtitleFile` | data class for a parsed file |
-| `load_subtitles` | function |
-| `save_subtitles` | function |
-| `translate_subtitles` | coroutine function |
-| `translate_subtitles_sync` | function |
-| `__version__` | string |
+| Name                       | Kind                         |
+| -------------------------- | ---------------------------- |
+| `Subtitle`                 | data class for one cue       |
+| `SubtitleFile`             | data class for a parsed file |
+| `load_subtitles`           | function                     |
+| `save_subtitles`           | function                     |
+| `translate_subtitles`      | coroutine function           |
+| `translate_subtitles_sync` | function                     |
+| `__version__`              | string                       |
 
 ## `Subtitle`
 

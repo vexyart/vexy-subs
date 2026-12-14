@@ -12,37 +12,57 @@ requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
-keywords = ["subtitles", "captions", "transcription", "diarization", "qwen", "webvtt", "translation", "shot-detection", "keyframes", "yt-dlp"]
+keywords = [
+  "subtitles",
+  "captions",
+  "transcription",
+  "diarization",
+  "qwen",
+  "webvtt",
+  "translation",
+  "shot-detection",
+  "keyframes",
+  "yt-dlp",
+]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Console",
-    "Intended Audience :: End Users/Desktop",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Multimedia :: Video",
-    "Topic :: Multimedia :: Sound/Audio :: Speech",
-    "Topic :: Text Processing :: Linguistic",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Text Processing :: Linguistic",
 ]
 dependencies = [
-    "fire>=0.7.1,<0.8",
-    "pysubs2>=1.9,<2",
-    "webvtt-py>=0.5.1,<0.6",
-    "intervaltree>=3.1,<4",
-    "vexy-audioflexy[editorial]>=1.0.3",
-    "python-dotenv>=1.1,<2",
-    "platformdirs>=4.3,<5",
-    "pillow>=11,<13",
-    "httpx>=0.28,<1",
-    "loguru>=0.7,<1",
+  "fire>=0.7.1,<0.8",
+  "pysubs2>=1.9,<2",
+  "webvtt-py>=0.5.1,<0.6",
+  "intervaltree>=3.1,<4",
+  "vexy-audioflexy[editorial]>=1.0.3",
+  "python-dotenv>=1.1,<2",
+  "platformdirs>=4.3,<5",
+  "pillow>=11,<13",
+  "httpx>=0.28,<1",
+  "loguru>=0.7,<1",
 ]
 
 [project.optional-dependencies]
 apple = ["vexy-audioflexy[apple]>=1.0.3"]
 native = ["vexy-audioflexy[native]>=1.0.3"]
-test = ["pytest>=8", "pytest-cov>=6", "ruff>=0.12", "build>=1.2", "twine>=6", "opencv-python-headless>=4.10,<5", "numpy>=1.26", "yt-dlp>=2025.1"]
+test = [
+  "pytest>=8",
+  "pytest-cov>=6",
+  "ruff>=0.12",
+  "build>=1.2",
+  "twine>=6",
+  "opencv-python-headless>=4.10,<5",
+  "numpy>=1.26",
+  "yt-dlp>=2025.1",
+]
 cluster = ["vexy-audioflexy[cluster]>=1.0.3"]
 video = ["opencv-python-headless>=4.10,<5", "numpy>=1.26", "yt-dlp>=2025.1"]
 youtube = ["yt-dlp>=2025.1"]
@@ -67,7 +87,16 @@ version-file = "src/vexy_subs/__version__.py"
 packages = ["src/vexy_subs"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/README.md", "/LICENSE", "/pyproject.toml", "/CHANGELOG.md", "/DEPENDENCIES.md", "/test.sh"]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+  "/CHANGELOG.md",
+  "/DEPENDENCIES.md",
+  "/test.sh",
+]
 exclude = [".omc", "__pycache__", "*.wav", "*.mp4", "*.m4a"]
 
 [tool.pytest.ini_options]

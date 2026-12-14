@@ -1,48 +1,49 @@
 <!-- this_file: src_docs/md/development.md -->
+
 # Development
 
 ## Set up
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-subs.git
-    cd vexy-subs
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-subs.git
+   cd vexy-subs
+   ```
 
-2. Place the Audioflexy source at the sibling
+1. Place the Audioflexy source at the sibling
    `vexy-audioflexy-project/vexy-audioflexy` path used by `[tool.uv.sources]`.
    This development override is relative and is excluded from wheel dependencies.
    Run the tests. uv creates the environment with the `test` extra:
 
-    ```bash
-    ./test.sh
-    ```
+   ```bash
+   ./test.sh
+   ```
 
-    `test.sh` runs `pytest` with coverage of `vexy_subs` and fails below 80%
-    coverage. It then runs `ruff check` on `src` and `tests`.
+   `test.sh` runs `pytest` with coverage of `vexy_subs` and fails below 80%
+   coverage. It then runs `ruff check` on `src` and `tests`.
 
 The tests use synthetic fixtures only. They do not need the `apple` extra.
 
 ## Source layout
 
-| Module | Responsibility |
-| --- | --- |
-| `cli.py` | Fire commands: `render`, `batch`, `verify`, `doctor`, `llm` |
-| `pipeline.py` | the `transcribe` pipeline and its resumable stages |
-| `inference.py`, `qwen.py`, `audiocpp.py`, `workspace.py` | compatibility aliases to Audioflexy speech APIs |
-| `alignment.py`, `punctuation.py`, `syntax.py` | compatibility aliases to Audioflexy alignment, punctuation and POS |
-| `speech_identity.py` | provider source/runtime fingerprints for stage receipts |
-| `speakers.py` | assigning words to speakers |
-| `hints.py` | reading hint files and `Names:`/`Terms:` vocabulary |
-| `cues.py` | the plain cue layout used with `--beautify=False` |
-| `beautify.py`, `editorial.py`, `typography.py`, `layout.py`, `syntax.py` | beautification |
-| `beautify_config.py`, `beautify_llm.py` | beautification settings and the LLM route |
-| `postprocess.py` | the `beautify` command |
-| `formats.py` | writing and checking ASS, WebVTT and SRT |
-| `translate.py` | the `translate` command and the Python API |
-| `llm.py` | providers, profiles, specs and validated JSON chat calls |
-| `io.py`, `types.py` | decoding, hashing, stage caching and data classes |
+| Module                                                                   | Responsibility                                                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `cli.py`                                                                 | Fire commands: `render`, `batch`, `verify`, `doctor`, `llm`        |
+| `pipeline.py`                                                            | the `transcribe` pipeline and its resumable stages                 |
+| `inference.py`, `qwen.py`, `audiocpp.py`, `workspace.py`                 | compatibility aliases to Audioflexy speech APIs                    |
+| `alignment.py`, `punctuation.py`, `syntax.py`                            | compatibility aliases to Audioflexy alignment, punctuation and POS |
+| `speech_identity.py`                                                     | provider source/runtime fingerprints for stage receipts            |
+| `speakers.py`                                                            | assigning words to speakers                                        |
+| `hints.py`                                                               | reading hint files and `Names:`/`Terms:` vocabulary                |
+| `cues.py`                                                                | the plain cue layout used with `--beautify=False`                  |
+| `beautify.py`, `editorial.py`, `typography.py`, `layout.py`, `syntax.py` | beautification                                                     |
+| `beautify_config.py`, `beautify_llm.py`                                  | beautification settings and the LLM route                          |
+| `postprocess.py`                                                         | the `beautify` command                                             |
+| `formats.py`                                                             | writing and checking ASS, WebVTT and SRT                           |
+| `translate.py`                                                           | the `translate` command and the Python API                         |
+| `llm.py`                                                                 | providers, profiles, specs and validated JSON chat calls           |
+| `io.py`, `types.py`                                                      | decoding, hashing, stage caching and data classes                  |
 
 ## Build
 

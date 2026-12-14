@@ -13,24 +13,23 @@ without repeating recognition, diarization or punctuation.
    sample across the whole recording. `--language` (or `--beautify_language` in
    the integrated commands) overrides it, which helps for short or mixed-language
    recordings.
-2. **Disfluencies.** Hesitation tokens such as `uhm`, `err`, `ähm` and `euh` are
+1. **Disfluencies.** Hesitation tokens such as `uhm`, `err`, `ähm` and `euh` are
    removed. Accidental restarts next to each other within one speaker turn are
    collapsed. English padding such as hedging `kind of`, `basically`, and marked
-   `you know` or `I mean` is removed. Literal uses such as `a special kind of
-   font`, `works well` and `what you know` are kept, as are deliberate emphasis,
+   `you know` or `I mean` is removed. Literal uses such as `a special kind of font`, `works well` and `what you know` are kept, as are deliberate emphasis,
    negation, valid repeats such as `had had` or `that that`, names and numbers.
-3. **Sentences.** Sentence capitalisation and the punctuation of standalone
+1. **Sentences.** Sentence capitalisation and the punctuation of standalone
    responses are repaired.
-4. **Typography.** Unicode normalisation, curly apostrophes, ellipses and the
+1. **Typography.** Unicode normalisation, curly apostrophes, ellipses and the
    language's quotation marks are applied across the text as a whole, not line
    by line. French gets non-breaking spaces before punctuation.
-5. **Cue boundaries.** Dynamic programming chooses where cues break. It strongly
+1. **Cue boundaries.** Dynamic programming chooses where cues break. It strongly
    penalises short cues and fast reading speeds. For English, a part-of-speech
    tagger keeps articles with their nouns, pronouns with their verbs, auxiliaries
    and names together. Other languages use explicit grammatical boundary rules.
-6. **Line balance.** Pillow measures real font advances, preferring an installed
+1. **Line balance.** Pillow measures real font advances, preferring an installed
    Arial, so each two-line cue is optically balanced and avoids orphan lines.
-7. **Timing.** Cues are retimed to the frame grid, as described below.
+1. **Timing.** Cues are retimed to the frame grid, as described below.
 
 Every deletion is recorded in the receipt with its original text, times and
 reason. These are grammatical predictions, not a guarantee of perfect editorial
@@ -41,22 +40,22 @@ phrasing.
 The frame rate comes from the video next to the subtitles when there is one.
 Otherwise it is 25 fps; `--fps` overrides it.
 
-| Rule | Value |
-| --- | --- |
-| Start snapping | within one frame |
-| End extension | up to 0.5 seconds of free space |
-| Minimum duration | 5/6 second |
-| Maximum duration | 7 seconds |
+| Rule             | Value                                 |
+| ---------------- | ------------------------------------- |
+| Start snapping   | within one frame                      |
+| End extension    | up to 0.5 seconds of free space       |
+| Minimum duration | 5/6 second                            |
+| Maximum duration | 7 seconds                             |
 | Gap between cues | two frames, or at least half a second |
-| Line length | 42 characters, at most two lines |
+| Line length      | 42 characters, at most two lines      |
 
 Reading speed targets, in visible characters per second:
 
-| Language | Characters per second |
-| --- | --- |
-| English | 20 |
-| German, French, Polish | 17 |
-| Other languages | 17 (unverified fallback) |
+| Language               | Characters per second    |
+| ---------------------- | ------------------------ |
+| English                | 20                       |
+| German, French, Polish | 17                       |
+| Other languages        | 17 (unverified fallback) |
 
 Formatting tags do not count towards these lengths. Long single words and fast
 speaker changes can make some rules impossible to meet without changing the
@@ -124,10 +123,10 @@ model. API keys never appear in receipts or on standard output.
 The route is chosen by `--backend` (`beautify`) or `--beautify_backend`
 (`transcribe`, `batch`, `render`):
 
-| Value | Route |
-| --- | --- |
-| `local` | always local |
-| `llm` | always the LLM; fails if no model is configured |
+| Value            | Route                                               |
+| ---------------- | --------------------------------------------------- |
+| `local`          | always local                                        |
+| `llm`            | always the LLM; fails if no model is configured     |
 | `auto` (default) | the LLM when a model is configured, otherwise local |
 
 [Configuration](configuration.md) explains how to configure the model.

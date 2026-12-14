@@ -4,6 +4,7 @@ tags: [Troubleshooting]
 ---
 
 <!-- this_file: src_docs/md/troubleshooting.md -->
+
 # Troubleshooting
 
 Start with `vexy-subs doctor`. It shows whether FFmpeg, `ffprobe` and the
@@ -118,7 +119,6 @@ because a caption file was edited by hand after it was generated. Edit
 
 An output file no longer matches the hash in its receipt. Regenerate it, or
 render it again from edited words.
-
 
 ## Native Qwen prerequisites
 

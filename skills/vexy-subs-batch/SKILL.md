@@ -2,6 +2,7 @@
 name: vexy-subs-batch
 description: Batch-subtitle a folder of videos, a YouTube video or playlist, or a text file of YouTube URLs with vexy-subs and yt-dlp, optionally adding shot keyframes and a scan page per video. Use when asked to transcribe, caption or "pack" several videos or a YouTube list.
 ---
+
 <!-- this_file: skills/vexy-subs-batch/SKILL.md -->
 
 # vexy-subs batch
@@ -26,13 +27,13 @@ What happens per video:
    works even when YouTube asks for sign-in ("confirm you're not a bot"); new
    downloads behind that wall need yt-dlp run by hand with cookies, then a batch
    over the local folder. A `watch?v=…&list=…` URL is treated as a playlist.
-2. `<id>.hints.md` gets `Title:` and `Description:` lines (links, chapter stamps
+1. `<id>.hints.md` gets `Title:` and `Description:` lines (links, chapter stamps
    and hashtags removed, description capped). These reach every Qwen ASR chunk.
    With `--prompt_dir`, the user's own hint file is prepended.
-3. A human caption file, when present, is passed as `--reference_file`; each 30 s
+1. A human caption file, when present, is passed as `--reference_file`; each 30 s
    ASR chunk sees only the caption text overlapping it.
-4. Normal transcription, diarization, punctuation and beautification follow.
-5. `--visual` adds shots, keyframes, `<stem>.shots.json` and `<stem>.html`, and
+1. Normal transcription, diarization, punctuation and beautification follow.
+1. `--visual` adds shots, keyframes, `<stem>.shots.json` and `<stem>.html`, and
    writes `index.html` for the output folder.
 
 A local folder works the same way when yt-dlp sidecars sit next to the videos.

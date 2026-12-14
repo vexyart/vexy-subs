@@ -2,6 +2,7 @@
 name: vexy-subs
 description: Generate and verify local speaker-coloured video subtitles using private recognition hints.
 ---
+
 <!-- this_file: skills/vexy-subs/SKILL.md -->
 
 # vexy-subs

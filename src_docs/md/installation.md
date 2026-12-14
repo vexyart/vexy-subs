@@ -4,6 +4,7 @@ tags: [Installation]
 ---
 
 <!-- this_file: src_docs/md/installation.md -->
+
 # Installation
 
 ## Prerequisites
@@ -19,74 +20,74 @@ translate, render and verify subtitles on any platform that runs Python 3.12.
 
 ## Choose the extras
 
-| Extra | Installs | Needed for |
-| --- | --- | --- |
-| `apple` | `mlx-whisper`, `mlx-audio`, `deepmultilingualpunctuation`, `torch`, `transformers`, `soundfile` | `transcribe` and `batch` |
-| `native` | FullStop punctuation dependencies; audio.cpp itself is installed separately | optional model punctuation on native hosts |
-| `cluster` | `diarize` | CPU speaker clustering for recordings with more than eight speakers |
-| `test` | `pytest`, `pytest-cov`, `ruff`, `build`, `twine` | development |
+| Extra     | Installs                                                                                        | Needed for                                                          |
+| --------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `apple`   | `mlx-whisper`, `mlx-audio`, `deepmultilingualpunctuation`, `torch`, `transformers`, `soundfile` | `transcribe` and `batch`                                            |
+| `native`  | FullStop punctuation dependencies; audio.cpp itself is installed separately                     | optional model punctuation on native hosts                          |
+| `cluster` | `diarize`                                                                                       | CPU speaker clustering for recordings with more than eight speakers |
+| `test`    | `pytest`, `pytest-cov`, `ruff`, `build`, `twine`                                                | development                                                         |
 
 ## Install the tool
 
 1. Install the package with the extras you need. For local transcription with
    both diarization back-ends:
 
-    ```bash
-    uv tool install 'vexy-subs[apple,cluster]'
-    ```
+   ```bash
+   uv tool install 'vexy-subs[apple,cluster]'
+   ```
 
-    To install from sibling source checkouts instead, run this in the repository folder:
+   To install from sibling source checkouts instead, run this in the repository folder:
 
-    ```bash
-    uv tool install --with ../vexy-audioflexy-project/vexy-audioflexy './[apple,cluster]'
-    ```
+   ```bash
+   uv tool install --with ../vexy-audioflexy-project/vexy-audioflexy './[apple,cluster]'
+   ```
 
-    For beautification, translation and rendering only, the base package is
-    enough:
+   For beautification, translation and rendering only, the base package is
+   enough:
 
-    ```bash
-    uv tool install vexy-subs
-    ```
+   ```bash
+   uv tool install vexy-subs
+   ```
 
-2. Check the installation:
+1. Check the installation:
 
-    ```bash
-    vexy-subs doctor
-    ```
+   ```bash
+   vexy-subs doctor
+   ```
 
-    The command prints JSON like this:
+   The command prints JSON like this:
 
-    ```json
-    {
-      "version": "1.0.1",
-      "auth_required": false,
-      "platform": "Darwin",
-      "architecture": "arm64",
-      "ffmpeg": true,
-      "ffprobe": true,
-      "inference_installed": true,
-      "cluster_installed": true
-    }
-    ```
+   ```json
+   {
+     "version": "1.0.1",
+     "auth_required": false,
+     "platform": "Darwin",
+     "architecture": "arm64",
+     "ffmpeg": true,
+     "ffprobe": true,
+     "inference_installed": true,
+     "cluster_installed": true
+   }
+   ```
 
-    `inference_installed` is `true` when MLX is usable or the native executable is found.
-    This does not certify installed model weights or native model-family support.
-    `inference_provider` and `inference_provider_version` identify Audioflexy;
-    `punctuation_installed` reports the separate optional FullStop package.
-    `mlx_available` checks the actual MLX runtime; `asr_backend` reports the
-    automatic route, and `audiocpp_installed` checks the native executable. `cluster_installed` is `true`
-    when the `diarize` package is installed.
+   `inference_installed` is `true` when MLX is usable or the native executable is found.
+   This does not certify installed model weights or native model-family support.
+   `inference_provider` and `inference_provider_version` identify Audioflexy;
+   `punctuation_installed` reports the separate optional FullStop package.
+   `mlx_available` checks the actual MLX runtime; `asr_backend` reports the
+   automatic route, and `audiocpp_installed` checks the native executable. `cluster_installed` is `true`
+   when the `diarize` package is installed.
 
 ## Model downloads
 
 The first transcription downloads open model weights from Hugging Face:
 
-| Stage | Default model |
-| --- | --- |
-| Speech recognition | `mlx-community/Qwen3-ASR-1.7B-8bit` |
-| Diarization | `mlx-community/Nemotron-3-Diarization-8bit` |
-| Punctuation | Preserve Qwen punctuation (`auto` → `asr`); FullStop is optional |
-| Word alignment | `mlx-community/Qwen3-ForcedAligner-0.6B-8bit` |
+| Stage              | Default model                                                    |
+| ------------------ | ---------------------------------------------------------------- |
+| Speech recognition | `mlx-community/Qwen3-ASR-1.7B-8bit`                              |
+| Diarization        | `mlx-community/Nemotron-3-Diarization-8bit`                      |
+| Punctuation        | Preserve Qwen punctuation (`auto` → `asr`); FullStop is optional |
+| Word alignment     | `mlx-community/Qwen3-ForcedAligner-0.6B-8bit`                    |
 
 The forced aligner runs on every Qwen speech chunk. Recognition vocabulary is
 forwarded to each chunk; word times are acoustic estimates, not interpolated

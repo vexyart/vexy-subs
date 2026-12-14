@@ -1,4 +1,5 @@
 <!-- this_file: CHANGELOG.md -->
+
 # Changelog
 
 ## Unreleased
@@ -98,6 +99,7 @@
   spelling hints do not provide instruction-following editorial cleanup.
 
 ## 1.0.1
+
 - Added `translate`, ported from the retired vttrix package: two-pass (translate,
   refine) LLM subtitle translation for SRT/VTT/ASS/SSA with a JSON glossary,
   previous-chunk context, timing and ASS speaker styles preserved, and the output
@@ -122,42 +124,65 @@
   are tolerated. `{...}` in translated text is read as an ASS tag by pysubs2.
 
 ## 1.0.0
+
 - Added `build.sh` (test, build, twine check) and `publish.sh` (test,
   gitnextver tag, build, `uv publish` with retry on rate limits).
+
 - Versions now come from git tags through hatch-vcs, matching vexy-speakup;
   the generated `__version__.py` is ignored by git. Added a `version` command.
+
 - Remove unnecessary English discourse phrases such as hedging `kind of`,
   marked `you know`/`I mean`, and repeated phrase starts while protecting literal
   uses, complete responses, names, numbers and meaningful emphasis.
+
 - Normalize English sentence capitalization and standalone response punctuation;
   strengthen caption boundaries around articles, conjunctions and contractions.
+
 - Added automatic and standalone subtitle beautification with language detection.
+
 - Added grammatical and measured-font line balancing, frame-aware retiming,
   filler/restart removal and language-specific Unicode typography.
+
 - Added optional validated LLM editing configured through dotenv/env or
   platformdirs TOML, keeping credentials out of output receipts.
+
 - Added original-caption backups, repeat-run hash checks and explicit numeric
   subtitle-rule audits with strict refusal for unresolved constraints.
 
 - Checked integrated and standalone language-aware beautification in the 36-test post-fix suite (WORK.md history).
+
 - Verified dotenv, environment and platformdirs TOML configuration for the optional LLM route (WORK.md history).
+
 - Verified grammatical and measured-font wrapping, frame rounding, strict rejection and first-run backups (WORK.md history).
+
 - Processed all 26 active subtitle sets and recorded outstanding reading-speed and timing cases for editorial review (WORK.md history).
+
 - Checked English discourse cleanup, casing and phrasing against 14,733 cues and 24 delivery mirrors. The 46-test suite passed (WORK.md history).
 
 ## 0.1.0
+
 - Added speaker-coloured ASS, styled WebVTT and coloured SRT exports.
+
 - Added continuous diarization and speaker-aware sentence/cue segmentation.
+
 - Added model punctuation restoration that preserves timed lexical tokens.
+
 - Added UTF-8 Markdown/text prompt files forwarded to Whisper recognition.
+
 - Added an installable Fire CLI, recoverable inference stages and hash verification.
 
 - Reviewed upstream inference and packaging guidance and cited the caption guidelines in the README (WORK.md history).
+
 - Verified UTF-8 Markdown and plain-text prompt forwarding to Whisper with pipeline fixtures (WORK.md history).
+
 - Checked continuous speaker attribution and sentence-aware cue boundaries across handoffs. The corpus audit found zero mixed-speaker cues (WORK.md history).
+
 - Verified word-preserving model punctuation and matching text in speaker-coloured ASS, styled WebVTT and coloured SRT exports (WORK.md history).
+
 - Inspected the two-speaker real-video pilot for rendered colour changes and punctuation across 254 cues (WORK.md history).
+
 - Built and privacy-audited the wheel and sdist, ran Twine checks and installed the wheel in a clean environment (WORK.md history).
+
 - Documented the Fire CLI, exercised real inference through the installed command and verified hashes and resume across 24 corpus outputs (WORK.md history).
 
 ## 2026-10-18: documentation plugins

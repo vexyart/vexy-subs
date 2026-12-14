@@ -1,4 +1,5 @@
 <!-- this_file: src_docs/md/transcription.md -->
+
 # Transcription
 
 `transcribe` turns one video into speaker-coloured subtitles. `batch` does the
@@ -74,12 +75,12 @@ Dutch. For other languages, pass a suitable model with `--punctuation_model`.
 
 ### Diarization back-ends
 
-| `--diar_backend` | Behaviour |
-| --- | --- |
+| `--diar_backend` | Behaviour                                                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `auto` (default) | MLX Nemotron when available; configured native Nemotron or CPU clustering otherwise; switches to clustering when eight slots are filled |
-| `audiocpp` | Continuous native Nemotron using configured GGUF weights; clusters when eight slots are filled |
-| `nemotron` | Nemotron only; tracks up to eight speakers |
-| `cluster` | CPU WeSpeaker embeddings with spectral clustering; estimates the speaker count up to `--max_speakers` (default 40) |
+| `audiocpp`       | Continuous native Nemotron using configured GGUF weights; clusters when eight slots are filled                                          |
+| `nemotron`       | Nemotron only; tracks up to eight speakers                                                                                              |
+| `cluster`        | CPU WeSpeaker embeddings with spectral clustering; estimates the speaker count up to `--max_speakers` (default 40)                      |
 
 `cluster` needs the `cluster` extra. If `auto` needs to switch and the extra is
 missing, the run stops with setup guidance.
@@ -134,13 +135,13 @@ WebVTT voice names.
 For an input `talk.mp4`, the outputs go to `--output_dir`, or beside the video if
 it is empty.
 
-| File | Contents |
-| --- | --- |
-| `talk.ass` | one style per speaker (Arial 46, outline 3, shadow 1, 1920 × 1080 script resolution); the event name is the speaker label |
-| `talk.vtt` | each cue as `<v Name><c.speakerN>…</c></v>`, with a `STYLE` rule per speaker class |
-| `talk.srt` | each cue wrapped in `<font color="#RRGGBB">`; some players ignore the tag |
-| `talk.words.json` | `words`: `text`, `start`, `end`, `speaker`, `ambiguous` |
-| `talk.vexy-subs.json` | settings, hashes, checks and stage information |
+| File                  | Contents                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `talk.ass`            | one style per speaker (Arial 46, outline 3, shadow 1, 1920 × 1080 script resolution); the event name is the speaker label |
+| `talk.vtt`            | each cue as `<v Name><c.speakerN>…</c></v>`, with a `STYLE` rule per speaker class                                        |
+| `talk.srt`            | each cue wrapped in `<font color="#RRGGBB">`; some players ignore the tag                                                 |
+| `talk.words.json`     | `words`: `text`, `start`, `end`, `speaker`, `ambiguous`                                                                   |
+| `talk.vexy-subs.json` | settings, hashes, checks and stage information                                                                            |
 
 Use ASS for reliable desktop styling and WebVTT for browser playback.
 
@@ -156,12 +157,12 @@ on every cue.
 
 Model results are saved in `talk.work/` in the output folder:
 
-| File | Stage |
-| --- | --- |
-| `asr.json` | recognised words, original Qwen text and alignment provenance |
-| `alignment.json` | forced-aligned words (or optional Whisper timing repair) |
-| `diarization.json` | speaker turns |
-| `punctuation.json` | punctuated words |
+| File               | Stage                                                         |
+| ------------------ | ------------------------------------------------------------- |
+| `asr.json`         | recognised words, original Qwen text and alignment provenance |
+| `alignment.json`   | forced-aligned words (or optional Whisper timing repair)      |
+| `diarization.json` | speaker turns                                                 |
+| `punctuation.json` | punctuated words                                              |
 
 Each file is keyed to the input hash and the settings that affect it. If a run
 fails, the next run reuses every stage whose key still matches. Changing only the

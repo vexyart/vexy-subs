@@ -2,6 +2,7 @@
 name: vexy-subs-visual
 description: Detect shots and in-shot content changes in a video, save timestamped head/tail keyframes with simple visual analysis, and build a Basecoat HTML page with keyframes left and subtitles right. Use when asked for shot detection, keyframes, a visual index, or to illustrate a transcript quote with the matching frame.
 ---
+
 <!-- this_file: skills/vexy-subs-visual/SKILL.md -->
 
 # vexy-subs visual

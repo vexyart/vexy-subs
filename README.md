@@ -1,4 +1,5 @@
 <!-- this_file: README.md -->
+
 # vexy-subs
 
 **Documentation:** https://vexy.dev/vexy-subs/
@@ -193,8 +194,7 @@ These are grammatical predictions, not a guarantee of perfect editorial phrasing
 Language-specific hesitation tokens such as `uhm`, `err`, `ähm` and `euh` are
 removed. Adjacent accidental restarts are collapsed within a speaker turn;
 English discourse padding such as hedging `kind of`, `basically` and marked
-`you know`/`I mean` is also removed. Literal expressions such as `a special kind
-of font`, `works well` and `what you know` are protected. Sentence capitalization
+`you know`/`I mean` is also removed. Literal expressions such as `a special kind of font`, `works well` and `what you know` are protected. Sentence capitalization
 and standalone-response punctuation are repaired before caption layout.
 intentional emphasis, negation, valid `had had`/`that that`, names and numbers
 are retained conservatively. Every deletion has its original text, times and reason
