@@ -886,16 +886,16 @@ mention the product names QuasarAPI and OpenType.</p>
 </ul>
 <h2 id="make-subtitles-for-one-video">Make subtitles for one video<a aria-label="Permanent link" class="headerlink" href="#make-subtitles-for-one-video" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Write a hint file, <code>talk.md</code>, with the names and terms used in the talk:</p>
+<li>Write a hint file, <code>talk.md</code>, with the names and terms used in the talk:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Terms: QuasarAPI, OpenType, Python.
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>This talk discusses font shaping. Preserve the terminology when it is spoken.
 </code></pre></div>
 <p>The terms on the <code>Terms:</code> line are sent to Whisper as recognition context,
-and keep their casing when punctuation is restored.</p>
-</li>
-<li>
-<p>Run <code>transcribe</code>:</p>
+   and keep their casing when punctuation is restored.</p>
+<ol>
+<li>Run <code>transcribe</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vexy-subs<span class="w"> </span>transcribe<span class="w"> </span>talk.mp4<span class="w"> </span>--prompt_file<span class="o">=</span>talk.md<span class="w"> </span>--output_dir<span class="o">=</span>subtitles
 </code></pre></div>
 <p>Progress goes to the terminal's error stream:</p>
@@ -905,11 +905,9 @@ and keep their casing when punctuation is restored.</p>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>DONE talk.mp4: 212 cues, 2 speakers
 </code></pre></div>
 <p>The receipt is printed as JSON on standard output.</p>
-</li>
-<li>
-<p>Open <code>subtitles/talk.ass</code> in a desktop player such as mpv or VLC, next to the
-   video. Each speaker has their own colour.</p>
-</li>
+<ol>
+<li>Open <code>subtitles/talk.ass</code> in a desktop player such as mpv or VLC, next to the
+   video. Each speaker has their own colour.</li>
 </ol>
 <p>The result is five files in <code>subtitles/</code>: <code>talk.ass</code>, <code>talk.vtt</code>, <code>talk.srt</code>,
 <code>talk.words.json</code> and <code>talk.vexy-subs.json</code>. The model results are kept in
@@ -918,52 +916,54 @@ and keep their casing when punctuation is restored.</p>
 <p>Speaker IDs are anonymous, such as <code>speaker_0</code>. Once you have checked who each
 speaker is, you can show names instead.</p>
 <ol>
-<li>
-<p>Write <code>labels.json</code>:</p>
+<li>Write <code>labels.json</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">"speaker_0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Presenter"</span><span class="p">,</span><span class="w"> </span><span class="nt">"speaker_1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Guest"</span><span class="p">}</span>
 </code></pre></div>
-</li>
-<li>
-<p>Render the existing timed words with the map, under a new name:</p>
+<ol>
+<li>Render the existing timed words with the map, under a new name:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-subs<span class="w"> </span>render<span class="w"> </span>subtitles/talk.words.json<span class="w"> </span>subtitles/talk.named<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--speaker_map<span class="o">=</span>labels.json
 </code></pre></div>
 <p>This writes <code>subtitles/talk.named.ass</code>, <code>.vtt</code> and <code>.srt</code> without running
-any model. Keep the new name: overwriting <code>talk.ass</code> would no longer match
-the hashes in <code>talk.vexy-subs.json</code>, and <code>verify</code> would fail.</p>
-</li>
-</ol>
+   any model. Keep the new name: overwriting <code>talk.ass</code> would no longer match
+   the hashes in <code>talk.vexy-subs.json</code>, and <code>verify</code> would fail.</p>
 <p>To have names from the start, pass <code>--speaker_map</code> to <code>transcribe</code>. The map is
 part of the run settings, so changing it later with <code>transcribe --force</code> runs
 every model stage again.</p>
 <h2 id="correct-the-words-and-render-again">Correct the words and render again<a aria-label="Permanent link" class="headerlink" href="#correct-the-words-and-render-again" title="Permanent link">&para;</a></h2>
 <p>If a word is wrong, edit the timed words and render them without any model.</p>
 <ol>
-<li>Copy <code>subtitles/talk.words.json</code> to <code>edited.words.json</code> and correct the
-   <code>text</code> of the wrong words.</li>
+<li>
+<p>Copy <code>subtitles/talk.words.json</code> to <code>edited.words.json</code> and correct the
+   <code>text</code> of the wrong words.</p>
+</li>
 <li>
 <p>Render the edited words:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vexy-subs<span class="w"> </span>render<span class="w"> </span>edited.words.json<span class="w"> </span>subtitles/edited
 </code></pre></div>
 <p>This writes <code>subtitles/edited.ass</code>, <code>.vtt</code> and <code>.srt</code>.</p>
-</li>
-</ol>
 <h2 id="process-a-folder-of-videos">Process a folder of videos<a aria-label="Permanent link" class="headerlink" href="#process-a-folder-of-videos" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Put one hint file per video in <code>hints/</code>, named after the video:
-   <code>hints/talk.md</code> for <code>videos/talk.mp4</code>.</li>
 <li>
-<p>Run <code>batch</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vexy-subs<span class="w"> </span>batch<span class="w"> </span>videos<span class="w"> </span>--prompt_dir<span class="o">=</span>hints<span class="w"> </span>--output_dir<span class="o">=</span>subtitles
-</code></pre></div>
+<p>Put one hint file per video in <code>hints/</code>, named after the video:
+   <code>hints/talk.md</code> for <code>videos/talk.mp4</code>.</p>
 </li>
 <li>
-<p>Check every result against its source video:</p>
+<p>Run <code>batch</code>:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vexy-subs<span class="w"> </span>batch<span class="w"> </span>videos<span class="w"> </span>--prompt_dir<span class="o">=</span>hints<span class="w"> </span>--output_dir<span class="o">=</span>subtitles
+</code></pre></div>
+<ol>
+<li>Check every result against its source video:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>vexy-subs<span class="w"> </span>verify<span class="w"> </span>subtitles<span class="w"> </span>--source_dir<span class="o">=</span>videos
 </code></pre></div>
 <p>The command prints the number of verified sets and a summary per video.</p>
-</li>
-</ol>
 <h2 id="translate-the-result">Translate the result<a aria-label="Permanent link" class="headerlink" href="#translate-the-result" title="Permanent link">&para;</a></h2>
 <p>With an LLM profile configured (see <a href="../configuration/">Configuration</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>vexy-subs<span class="w"> </span>translate<span class="w"> </span>subtitles/talk.ass<span class="w"> </span>subtitles/talk.pl.ass<span class="w"> </span>PROFILE<span class="w"> </span>English<span class="w"> </span>Polish

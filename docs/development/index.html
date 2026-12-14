@@ -876,26 +876,25 @@
 
 
 <!-- this_file: src_docs/md/development.md -->
+
 <h1 id="development">Development<a aria-label="Permanent link" class="headerlink" href="#development" title="Permanent link">&para;</a></h1>
 <h2 id="set-up">Set up<a aria-label="Permanent link" class="headerlink" href="#set-up" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-subs.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-subs
 </code></pre></div>
-</li>
-<li>
-<p>Place the Audioflexy source at the sibling
+<ol>
+<li>Place the Audioflexy source at the sibling
    <code>vexy-audioflexy-project/vexy-audioflexy</code> path used by <code>[tool.uv.sources]</code>.
    This development override is relative and is excluded from wheel dependencies.
-   Run the tests. uv creates the environment with the <code>test</code> extra:</p>
+   Run the tests. uv creates the environment with the <code>test</code> extra:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./test.sh
 </code></pre></div>
 <p><code>test.sh</code> runs <code>pytest</code> with coverage of <code>vexy_subs</code> and fails below 80%
-coverage. It then runs <code>ruff check</code> on <code>src</code> and <code>tests</code>.</p>
-</li>
-</ol>
+   coverage. It then runs <code>ruff check</code> on <code>src</code> and <code>tests</code>.</p>
 <p>The tests use synthetic fixtures only. They do not need the <code>apple</code> extra.</p>
 <h2 id="source-layout">Source layout<a aria-label="Permanent link" class="headerlink" href="#source-layout" title="Permanent link">&para;</a></h2>
 <table>

@@ -876,6 +876,7 @@
 
 
 <!-- this_file: src_docs/md/installation.md -->
+
 <h1 id="installation">Installation<a aria-label="Permanent link" class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <h2 id="prerequisites">Prerequisites<a aria-label="Permanent link" class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
@@ -921,21 +922,21 @@ translate, render and verify subtitles on any platform that runs Python 3.12.</p
 </table>
 <h2 id="install-the-tool">Install the tool<a aria-label="Permanent link" class="headerlink" href="#install-the-tool" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install the package with the extras you need. For local transcription with
-   both diarization back-ends:</p>
+<li>Install the package with the extras you need. For local transcription with
+   both diarization back-ends:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">'vexy-subs[apple,cluster]'</span>
 </code></pre></div>
 <p>To install from sibling source checkouts instead, run this in the repository folder:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--with<span class="w"> </span>../vexy-audioflexy-project/vexy-audioflexy<span class="w"> </span><span class="s1">'./[apple,cluster]'</span>
 </code></pre></div>
 <p>For beautification, translation and rendering only, the base package is
-enough:</p>
+   enough:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vexy-subs
 </code></pre></div>
-</li>
-<li>
-<p>Check the installation:</p>
+<ol>
+<li>Check the installation:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vexy-subs<span class="w"> </span>doctor
 </code></pre></div>
 <p>The command prints JSON like this:</p>
@@ -951,14 +952,12 @@ enough:</p>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>inference_installed</code> is <code>true</code> when MLX is usable or the native executable is found.
-This does not certify installed model weights or native model-family support.
-<code>inference_provider</code> and <code>inference_provider_version</code> identify Audioflexy;
-<code>punctuation_installed</code> reports the separate optional FullStop package.
-<code>mlx_available</code> checks the actual MLX runtime; <code>asr_backend</code> reports the
-automatic route, and <code>audiocpp_installed</code> checks the native executable. <code>cluster_installed</code> is <code>true</code>
-when the <code>diarize</code> package is installed.</p>
-</li>
-</ol>
+   This does not certify installed model weights or native model-family support.
+   <code>inference_provider</code> and <code>inference_provider_version</code> identify Audioflexy;
+   <code>punctuation_installed</code> reports the separate optional FullStop package.
+   <code>mlx_available</code> checks the actual MLX runtime; <code>asr_backend</code> reports the
+   automatic route, and <code>audiocpp_installed</code> checks the native executable. <code>cluster_installed</code> is <code>true</code>
+   when the <code>diarize</code> package is installed.</p>
 <h2 id="model-downloads">Model downloads<a aria-label="Permanent link" class="headerlink" href="#model-downloads" title="Permanent link">&para;</a></h2>
 <p>The first transcription downloads open model weights from Hugging Face:</p>
 <table>
